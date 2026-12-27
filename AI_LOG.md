@@ -1,0 +1,2 @@
+- AI ki script me fetchone() tha jo DuckDB 2.0 me fail hua; fetchall() se fix kiya
+- AI ke rule ne 70 medication rows galat STOP ki wajah se reject ki thi; valid START bachane ke liye row rakhi, sirf STOP blank kiya

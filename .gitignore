@@ -1,0 +1,6 @@
+coherent-clinical-data-csv/
+*.zip
+*.duckdb
+.env
+__pycache__/
+.venv/
