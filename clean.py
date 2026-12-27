@@ -50,6 +50,8 @@ UNIT_RULES = {
     ("1742-6", "[iU]/L"): ("U/L", 1),
     ("1920-8", "[iU]/L"): ("U/L", 1),
     ("33914-3", "mL/min"): ("mL/min/{1.73_m2}", 1),
+    # Values span the same range as the g/dL rows, so only the label is wrong.
+    ("10834-0", "g/L"): ("g/dL", 1),
 }
 def normalise_drugs(con):
     names = con.execute("SELECT DISTINCT DESCRIPTION FROM clean_medications").fetchall()

@@ -4,3 +4,5 @@ coherent-clinical-data-csv/
 .env
 __pycache__/
 .venv/
+.secret_key
+output/
