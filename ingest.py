@@ -36,6 +36,8 @@ def rules_for(table):
 
     event = calendar_date(DATE_COLUMN[table])
     rules.append((f"{event} IS NULL OR {event} > current_date", "impossible date"))
+    if table == "observations":
+        rules.append(("CODE = '4548-4' AND UNITS IS DISTINCT FROM '%'", "HbA1c not in %"))
     rules.append(("born IS NULL", "unknown patient"))
     rules.append((f"{event} < born", "dated before birth"))
     rules.append(("copy_no > 1", "repeated row"))
