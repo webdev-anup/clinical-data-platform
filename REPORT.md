@@ -24,7 +24,7 @@ Row reconciliation, and verify.py, which recomputes the answer with plain Python
 - Only the unit differences seen in this data are mapped; others are listed by run.py
 - No login or rate limit on the API
 - The key is a local file; losing it changes all IDs
-- No dashboard: correctness and privacy came first
+- The web page is deliberately small (counts only, no charts): correctness and privacy came first
 
 ## AI log
 I used Claude for the plan, the code, the tests and the drafts of these documents. I ran everything and checked the output.

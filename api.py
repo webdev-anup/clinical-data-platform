@@ -1,7 +1,9 @@
 """Read-only HTTP API over the de-identified dataset. It only ever returns counts."""
 import os
+from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse
 
 import query
 
@@ -19,6 +21,11 @@ def run(function, *args):
         raise HTTPException(400, str(error))
     finally:
         con.close()
+
+
+@app.get("/", include_in_schema=False)
+def home():
+    return FileResponse(Path(__file__).with_name("index.html"))
 
 
 @app.get("/count/diagnosis/{code}")

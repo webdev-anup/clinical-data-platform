@@ -13,7 +13,7 @@ Writes `output/dataset.duckdb`, `output/rejects.csv` and `output/fixes.csv`.
 
 ## Query API
     python -m uvicorn api:app
-Open http://127.0.0.1:8000/docs
+Web page: http://127.0.0.1:8000 · API docs: http://127.0.0.1:8000/docs
 
 ## Tests and independent check
     python -m pytest -q tests

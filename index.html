@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mini Clinical Data Platform</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #f4f6fb; color: #111827; margin: 0; padding: 32px 16px; }
+  main { max-width: 620px; margin: auto; }
+  section { background: #fff; border-radius: 12px; padding: 20px; margin-top: 16px; box-shadow: 0 1px 4px #0002; }
+  h1 { margin: 0 0 4px; } h2 { font-size: 17px; margin-top: 0; } p { color: #4b5563; }
+  input, select, button { font: inherit; padding: 8px 10px; border-radius: 8px; border: 1px solid #cbd5e1; margin: 4px 4px 4px 0; }
+  button { background: #1d4ed8; color: #fff; border: 0; cursor: pointer; }
+  output { display: block; font-size: 24px; font-weight: 700; margin-top: 8px; }
+</style>
+<main>
+  <h1>Mini Clinical Data Platform</h1>
+  <p>Synthetic data. Only patient counts are shown, and counts under 10 are refused.</p>
+
+  <section>
+    <h2>Research question</h2>
+    <p>Adults with diabetes on metformin with HbA1c above 5.7% after their first metformin date.</p>
+    <button onclick="ask('/research', 'r')">Get count</button>
+    <output id="r"></output>
+  </section>
+
+  <section>
+    <h2>By diagnosis (SNOMED code)</h2>
+    <input id="code" value="44054006">
+    <button onclick="ask('/count/diagnosis/' + field('code'), 'd')">Count</button>
+    <output id="d"></output>
+  </section>
+
+  <section>
+    <h2>By drug (generic name)</h2>
+    <input id="drug" value="metformin">
+    <button onclick="ask('/count/drug/' + field('drug'), 'm')">Count</button>
+    <output id="m"></output>
+  </section>
+
+  <section>
+    <h2>By lab value (LOINC code)</h2>
+    <input id="lab" value="4548-4" size="8">
+    <select id="op"><option>&gt;</option><option>&gt;=</option><option>&lt;</option><option>&lt;=</option><option>=</option></select>
+    <input id="value" type="number" step="any" value="5.7" style="width: 90px">
+    <button onclick="ask('/count/lab/' + field('lab') + '?operator=' + field('op') + '&value=' + field('value'), 'l')">Count</button>
+    <output id="l"></output>
+  </section>
+</main>
+<script>
+  const field = id => encodeURIComponent(document.getElementById(id).value.trim());
+
+  async function ask(url, target) {
+    const box = document.getElementById(target);
+    box.textContent = "...";
+    try {
+      const response = await fetch(url);
+      const data = await response.json();
+      if (!response.ok) box.textContent = "Invalid query";
+      else box.textContent = data.refused ? "Refused: " + data.reason : data.patients + " patients";
+    } catch {
+      box.textContent = "Could not reach the API";
+    }
+  }
+</script>
+</html>
